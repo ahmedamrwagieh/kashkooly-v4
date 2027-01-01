@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#F6F5FB">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="كشكولي — سبورة ودفتر مذاكرة يفتح من متصفح التابلت، أوفلاين ومن غير حساب.">
+<title>كشكولي — دفترك على التابلت</title>
+<link rel="manifest" href="manifest.webmanifest">
+
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ======================= الرئيسية ======================= -->
+<section id="home" class="screen">
+  <header class="home-head">
+    <div class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="5" y="7" width="38" height="34" rx="6" fill="#6C5CE7"/>
+          <rect x="11" y="13" width="26" height="22" rx="3" fill="#fff"/>
+          <path d="M16 20h13M16 25h16M16 30h9" stroke="#8B7BF0" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M30 9.5l4.5 4.5-11 11-5 1 1-5z" fill="#C9A227" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="brand-txt">
+        <h1>كشكولي</h1>
+        <p>دفترك على التابلت — يشتغل من غير نت</p>
+      </div>
+    </div>
+    <div class="head-actions">
+      <button class="chip-btn" id="notebookChip" title="الكشكول الحالي">
+        <span id="notebookName">دفتر المذاكرة</span>
+        <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <button class="icon-btn" id="btnTheme" title="الوضع الليلي" aria-label="الوضع الليلي">
+        <svg class="ico-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+        <svg class="ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-btn" id="btnHomeSettings" title="الإعدادات" aria-label="الإعدادات">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 7 19.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 13.6H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.7 7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10.4 3V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+      <button class="primary-btn" id="btnNewPage">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        صفحة جديدة
+      </button>
+    </div>
+  </header>
+
+  <div class="home-body">
+    <div class="section-head">
+      <h2>جميع الصفحات</h2>
+      <span class="count-chip" id="pagesCount">٠ صفحات</span>
+    </div>
+    <div class="pages-grid" id="pagesGrid"></div>
+    <div class="empty" id="emptyState" hidden>
+      <div class="empty-art">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <rect x="14" y="20" width="92" height="70" rx="10" fill="var(--surface)" stroke="var(--line-2)" stroke-width="3"/>
+          <path d="M30 42h34M30 56h48M30 70h26" stroke="var(--line-2)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M76 32l16 16-28 28-16 3 3-16z" fill="#8B7BF0" stroke="#6C5CE7" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h2>مفيش صفحات لسه</h2>
+      <p>ابدأ أول صفحة واكتب فيها بصباعك.</p>
+      <button class="primary-btn big" id="btnEmptyNew">ابدأ صفحة جديدة</button>
+    </div>
+  </div>
+
+  <footer class="home-foot">
+    <div class="foot-row main-row">
+      <button class="ghost-chip" id="btnManagePages">
+        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+        إدارة الصفحات
+      </button>
+      <span id="offlineInfo">جاهز أوفلاين</span>
+      <span class="dot">•</span>
+      <button class="link-btn" id="btnAbout">عن التطبيق</button>
+    </div>
+    <div class="foot-row copy">© 2027 أحمد عمرو وجيه أبو حسين — جميع الحقوق محفوظة</div>
+  </footer>
+</section>
+
+<!-- ======================= صفحة الرسم ======================= -->
+<section id="draw" class="screen hidden">
+  <div id="topBar">
+    <button class="icon-btn" id="btnBack" title="كل الصفحات" aria-label="رجوع">
+      <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+    <div class="brand-mini">
+      <span class="brand-mini-logo">
+        <svg viewBox="0 0 48 48"><rect x="5" y="7" width="38" height="34" rx="6" fill="#6C5CE7"/><rect x="11" y="13" width="26" height="22" rx="3" fill="#fff"/><path d="M16 20h13M16 25h16M16 30h9" stroke="#8B7BF0" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-mini-name">كشكولي</span>
+    </div>
+    <button class="chip-btn" id="notebookChip2" title="الكشكول الحالي">
+      <span id="notebookName2">دفتر المذاكرة</span>
+      <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="top-actions">
+      <button class="icon-btn" id="btnUndo" title="تراجع" aria-label="تراجع">
+        <svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h9a7 7 0 0 1 0 14H7"/></svg>
+      </button>
+      <button class="icon-btn" id="btnRedo" title="إعادة" aria-label="إعادة">
+        <svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9h-9a7 7 0 0 0 0 14h6"/></svg>
+      </button>
+      <button class="icon-btn" id="btnExport" title="تصدير" aria-label="تصدير">
+        <svg viewBox="0 0 24 24"><path d="M12 3v11"/><path d="M8 10l4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+      </button>
+      <button class="icon-btn" id="btnFull" title="ملء الشاشة" aria-label="ملء الشاشة">
+        <svg viewBox="0 0 24 24"><path d="M4 9V4h5"/><path d="M20 15v5h-5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/></svg>
+      </button>
+      <button class="icon-btn" id="btnDrawSettings" title="الإعدادات" aria-label="الإعدادات">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 7 19.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 13.6H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.7 7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10.4 3V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="toolRow">
+    <div class="tool-group" id="toolGroup">
+      <button class="tool" data-tool="pen" title="قلم">
+        <svg viewBox="0 0 24 24"><path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M14 6l3 3"/></svg>
+        <span>قلم</span>
+      </button>
+      <button class="tool" data-tool="hl" title="هايلايتر">
+        <svg viewBox="0 0 24 24"><path d="M5 19h6l8-8-4-4-8 8z"/><path d="M4 21h9" stroke-width="3"/></svg>
+        <span>هايلايتر</span>
+      </button>
+      <button class="tool" data-tool="eraser" title="ممحاة">
+        <svg viewBox="0 0 24 24"><path d="M8 19l-4-4 9-9 5 5-5 5-5 3z"/><path d="M4 21h16"/></svg>
+        <span>ممحاة</span>
+      </button>
+      <button class="tool" data-tool="select" title="تحديد ونقل">
+        <svg viewBox="0 0 24 24"><path d="M6 3l12 9-5 1.5L15 20l-3 1-2-6-4 3z"/></svg>
+        <span>تحديد</span>
+      </button>
+      <button class="tool" data-tool="shape" title="أشكال">
+        <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="9" height="9" rx="1.5"/><circle cx="15.5" cy="15.5" r="5"/></svg>
+        <span>أشكال</span>
+      </button>
+      <button class="tool" data-tool="line" title="مسطرة / خط مستقيم">
+        <svg viewBox="0 0 24 24"><path d="M4 20L20 4"/><path d="M4 15v5h5"/><path d="M15 4h5v5"/></svg>
+        <span>مسطرة</span>
+      </button>
+      <button class="tool" data-tool="text" title="نص">
+        <svg viewBox="0 0 24 24"><path d="M5 6h14"/><path d="M12 6v13"/><path d="M9 19h6"/></svg>
+        <span>نص</span>
+      </button>
+    </div>
+    <div class="tool-sep"></div>
+    <div id="quickColors" class="quick-colors"></div>
+    <button class="swatch-btn" id="btnColor" title="كل الألوان">
+      <span class="swatch-dot" id="curColorDot"></span>
+      <span class="swatch-label">المزيد</span>
+    </button>
+  </div>
+
+  <div id="stage">
+    <div id="sheet">
+      <canvas id="paperC"></canvas>
+      <canvas id="inkC"></canvas>
+      <canvas id="liveC"></canvas>
+      <div id="textLayer"></div>
+      <div id="selLayer"></div>
+      <div id="ruler" hidden>
+        <div class="ruler-body"></div>
+        <div class="ruler-rotate" title="تدوير"></div>
+      </div>
+    </div>
+    <div id="zoomHud" title="اضغط لترجيع الزووم">
+      <button id="zoomOut" aria-label="تصغير">−</button>
+      <span id="zoomVal">100%</span>
+      <button id="zoomIn" aria-label="تكبير">+</button>
+    </div>
+  </div>
+
+  <div id="selBar" hidden>
+    <span id="selCount">عنصر محدد</span>
+    <button class="mini-btn" id="selDelete">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/></svg>
+      حذف
+    </button>
+    <button class="mini-btn" id="selColor">لون</button>
+    <button class="mini-btn" id="selDone">تم</button>
+  </div>
+
+  <div id="shapeBar" hidden>
+    <button class="chip" data-shape="rect">مستطيل</button>
+    <button class="chip" data-shape="ellipse">دايرة</button>
+    <button class="chip" data-shape="arrow">سهم</button>
+    <button class="chip" data-shape="line">خط</button>
+  </div>
+
+  <button id="focusExit" class="focus-exit" aria-label="خروج من وضع التركيز" title="خروج من وضع التركيز">
+    <svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6"/><path d="M3 12h12"/><path d="M15 4h5v16h-5"/></svg>
+  </button>
+
+  <button id="focusFab" class="focus-fab" aria-label="الأدوات" title="الأدوات">
+    <svg viewBox="0 0 24 24"><path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M14 6l3 3"/></svg>
+  </button>
+
+  <div id="focusMenu" class="focus-menu" hidden>
+    <div class="fm-colors">
+      <button class="fm-color" data-color="#B4453C" style="background:#B4453C" aria-label="أحمر"></button>
+      <button class="fm-color" data-color="#2F6F8F" style="background:#2F6F8F" aria-label="أزرق"></button>
+      <button class="fm-color" data-color="#1E1B2E" style="background:#1E1B2E" aria-label="أسود"></button>
+      <button class="fm-color" data-color="#3F7D58" style="background:#3F7D58" aria-label="أخضر"></button>
+    </div>
+    <div class="fm-tools">
+      <button class="fm-tool" data-tool="hl" aria-label="هايلايتر">
+        <svg viewBox="0 0 24 24"><path d="M5 19h6l8-8-4-4-8 8z"/><path d="M4 21h9" stroke-width="3"/></svg>
+      </button>
+      <button class="fm-tool" data-tool="eraser" aria-label="ممحاة">
+        <svg viewBox="0 0 24 24"><path d="M8 19l-4-4 9-9 5 5-5 5-5 3z"/><path d="M4 21h16"/></svg>
+      </button>
+      <button class="fm-tool" id="fmUndo" aria-label="تراجع">
+        <svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h9a7 7 0 0 1 0 14H7"/></svg>
+      </button>
+      <button class="fm-tool" id="fmMore" aria-label="كل الأدوات">
+        <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="bottomBar">
+    <div class="pen-sizes" id="penSizes" title="سمك القلم"></div>
+    <div class="page-nav">
+      <button id="pagePrev" aria-label="الصفحة السابقة">
+        <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+      </button>
+      <span id="pageNavLabel">الصفحة ١ / ١</span>
+      <button id="pageNext" aria-label="الصفحة التالية">
+        <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+    <button class="ghost-chip" id="btnPaper">
+      <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+      الورق
+    </button>
+    <button class="ghost-chip" id="btnAddPage">
+      <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      صفحة
+    </button>
+  </div>
+</section>
+
+<!-- ======================= اللوحات ======================= -->
+<div class="scrim" id="scrim" hidden></div>
+
+<div class="sheet-panel" id="panelNewPage" hidden>
+  <div class="panel-grip"></div>
+  <div class="panel-head">
+    <h3>صفحة جديدة</h3>
+    <button class="icon-btn sm" data-close="panelNewPage" aria-label="إغلاق">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="panel-body">
+    <div class="field-label">اسم الصفحة</div>
+    <input id="newPageName" class="text-input" type="text" value="صفحة جديدة" maxlength="40" autocomplete="off">
+    <div class="field-label">الورق</div>
+    <div class="paper-grid" id="newPaperGrid"></div>
+    <div class="field-label">لون الورق</div>
+    <div class="paper-colors" id="newPaperColors"></div>
+    <div class="panel-actions">
+      <button class="primary-btn wide" id="newPageStart">ابدأ</button>
+      <button class="ghost-btn wide" id="newPageCancel">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet-panel" id="panelPaper" hidden>
+  <div class="panel-grip"></div>
+  <div class="panel-head">
+    <h3>اختيار الورق</h3>
+    <button class="icon-btn sm" data-close="panelPaper" aria-label="إغلاق">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="panel-body">
+    <div class="paper-grid" id="paperGrid"></div>
+    <div class="field-label">لون الورق</div>
+    <div class="paper-colors" id="paperColors"></div>
+    <div class="field-label">تطبيق على</div>
+    <div class="seg" id="paperScope">
+      <button data-v="page" class="on">الصفحة دي</button>
+      <button data-v="all">كل الصفحات</button>
+    </div>
+    <div class="panel-actions">
+      <button class="primary-btn wide" id="paperApply">تطبيق</button>
+      <button class="ghost-btn wide" id="paperCancel">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet-panel" id="panelColor" hidden>
+  <div class="panel-grip"></div>
+  <div class="panel-head">
+    <h3>اللون والسماكة</h3>
+    <button class="icon-btn sm" data-close="panelColor" aria-label="إغلاق">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="panel-body">
+    <div class="palette" id="palette"></div>
+    <div class="field-label">آخر الألوان</div>
+    <div class="palette recent" id="recentColors"></div>
+    <div class="custom-row">
+      <label class="custom-color">
+        <input type="color" id="customColor" value="#1E1B2E">
+        <span>لون مخصص</span>
+      </label>
+      <div class="sizes" id="sizeChips"></div>
+    </div>
+  </div>
+</div>
+
+<div class="sheet-panel" id="panelExport" hidden>
+  <div class="panel-grip"></div>
+  <div class="panel-head">
+    <h3>تصدير</h3>
+    <button class="icon-btn sm" data-close="panelExport" aria-label="إغلاق">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="panel-body">
+    <button class="export-btn" id="expPngPage"><b>صورة PNG</b><span>الصفحة اللي قدامك</span></button>
+    <button class="export-btn" id="expPdfPage"><b>PDF للصفحة</b><span>صفحة واحدة بمقاس A4</span></button>
+    <button class="export-btn" id="expPdfAll"><b>PDF لكل الصفحات</b><span id="expAllCount">كل صفحات الدفتر</span></button>
+    <button class="export-btn" id="expBackup"><b>نسخة احتياطية .kashkooli</b><span>ملف JSON فيه كل الصفحات</span></button>
+    <button class="export-btn" id="expRestore"><b>استيراد نسخة .kashkooli</b><span>رجّع صفحات من ملف محفوظ</span></button>
+    <input type="file" id="restoreFile" accept=".kashkooli,.json,application/json" hidden>
+    <p class="hint">الملفات بتتنزّل على الجهاز، مفيش رفع لأي مكان.</p>
+  </div>
+</div>
+
+<div class="sheet-panel" id="panelSettings" hidden>
+  <div class="panel-grip"></div>
+  <div class="panel-head">
+    <h3>الإعدادات</h3>
+    <button class="icon-btn sm" data-close="panelSettings" aria-label="إغلاق">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="panel-body">
+    <div class="settings-grid">
+      <div class="set-card">
+        <div class="set-title">المظهر</div>
+        <div class="set-row">
+          <span>الوضع الليلي</span>
+          <button class="switch" id="setDark" role="switch" aria-checked="false"><i></i></button>
+        </div>
+        <div class="set-row">
+          <span>اتجاه النص</span>
+          <div class="seg small" id="setDir">
+            <button data-v="rtl">من اليمين</button>
+            <button data-v="ltr">من الشمال</button>
+          </div>
+        </div>
+      </div>
+      <div class="set-card">
+        <div class="set-title">الورق والخطوط</div>
+        <div class="set-row">
+          <span>الورق الافتراضي</span>
+          <div class="seg small" id="setPaper">
+            <button data-v="blank">فاضي</button>
+            <button data-v="lined">مسطر</button>
+            <button data-v="grid">مربعات</button>
+            <button data-v="dotted">منقط</button>
+            <button data-v="exam">امتحان</button>
+          </div>
+        </div>
+        <div class="set-row">
+          <span>كثافة الخطوط</span>
+          <div class="seg small" id="setGrid">
+            <button data-v="32">ضيقة</button>
+            <button data-v="40">عادية</button>
+            <button data-v="52">واسعة</button>
+          </div>
+        </div>
+      </div>
+      <div class="set-card">
+        <div class="set-title">حجم القلم الافتراضي</div>
+        <div class="set-row col">
+          <div class="sizes" id="setWidth"></div>
+        </div>
+      </div>
+      <div class="set-card">
+        <div class="set-title">تصدير</div>
+        <div class="set-row col">
+          <div class="set-actions">
+            <button class="ghost-btn" id="setExpPng">صورة PNG</button>
+            <button class="ghost-btn" id="setExpPdf">ملف PDF</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="field-label">التخزين</div>
+    <div class="storage-box">
+      <div id="storageLine">كل حاجة على الجهاز ده.</div>
+      <button class="ghost-btn" id="btnPersist">خلّي المتصفح ميحذفش الشغل</button>
+      <div class="tiny" id="persistLine"></div>
+      <div class="tiny">عشان تضيفه للشاشة الرئيسية: من قايمة المتصفح اختار «إضافة إلى الشاشة الرئيسية».</div>
+    </div>
+    <div class="panel-actions">
+      <button class="primary-btn wide" id="btnSettingsDone">تم</button>
+      <button class="ghost-btn wide" id="btnResetSettings">إعادة ضبط الإعدادات</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet-panel" id="panelAbout" hidden>
+  <div class="panel-grip"></div>
+  <div class="panel-head">
+    <h3>عن التطبيق</h3>
+    <button class="icon-btn sm" data-close="panelAbout" aria-label="إغلاق">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="panel-body">
+    <div class="about-head">
+      <div class="about-logo">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="5" y="7" width="38" height="34" rx="6" fill="#6C5CE7"/>
+          <rect x="11" y="13" width="26" height="22" rx="3" fill="#fff"/>
+          <path d="M16 20h13M16 25h16M16 30h9" stroke="#8B7BF0" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="about-name">كشكولي</div>
+        <div class="about-ver">الإصدار <span id="aboutVer">1.0.0</span> — نسخة الويب</div>
+      </div>
+    </div>
+    <p class="about-desc">سبورة ودفتر مذاكرة يفتح من متصفح التابلت من غير تثبيت ولا حساب. الشغل محفوظ على الجهاز نفسه، والتطبيق شغال من غير نت بعد أول فتحة.</p>
+    <div class="about-rows">
+      <div class="about-row"><span>المطوّر</span><b>أحمد عمرو وجيه أبو حسين</b></div>
+      <div class="about-row"><span>الحقوق</span><b>© 2027 أحمد عمرو وجيه أبو حسين — جميع الحقوق محفوظة</b></div>
+      <div class="about-row"><span>الخصوصية</span><b>مفيش حسابات ومفيش رفع — كل حاجة على جهازك</b></div>
+    </div>
+  </div>
+</div>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-card">
+    <h3 id="modalTitle">تأكيد</h3>
+    <p id="modalText"></p>
+    <div class="modal-actions">
+      <button class="ghost-btn" id="modalCancel">إلغاء</button>
+      <button class="danger-btn" id="modalOk">احذف</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="db.js"></script>
+<script src="paper.js"></script>
+<script src="board.js"></script>
+<script src="export.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
