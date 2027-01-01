@@ -1,0 +1,13 @@
+{
+  "name": "كشكولي — دفترك على التابلت",
+  "short_name": "كشكولي",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F6F5FB",
+  "theme_color": "#6C5CE7",
+  "icons": []
+}
